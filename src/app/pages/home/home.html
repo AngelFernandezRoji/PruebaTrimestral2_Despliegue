@@ -1,0 +1,21 @@
+<div class="home-container">
+    
+  <h2>Listado de Series</h2>
+
+  @if (series$ | async; as series) {
+    @if (series.length > 0) {
+      <div class="series-list">
+        @for (serie of series; track serie.id) {
+          <div class="serie-item">
+            <h3>{{ serie.title }}</h3>
+            <p><strong>Canal:</strong> {{ serie.channel }}</p>
+            <p><strong>Rating:</strong> {{ serie.rating }}/10</p>
+          </div>
+        }
+      </div>
+    } @else {
+      <p>No hay series disponibles</p>
+    }
+  }
+
+</div>

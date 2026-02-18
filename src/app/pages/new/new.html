@@ -1,0 +1,84 @@
+<div class="new-container">
+  <h2>Crear Nueva Serie</h2>
+
+  @if (mensajeExito) {
+    <div class="success-message">
+      {{ mensajeExito }}
+      <p>Redirigiendo al listado...</p>
+    </div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="save()" class="serie-form">
+    
+    <div class="form-group">
+      <label for="title">Título:</label>
+      <input 
+        type="text" 
+        id="title" 
+        formControlName="title"
+        [class.invalid]="title.invalid && title.touched">
+      
+      @if (title.invalid && title.touched) {
+        <div class="error-messages">
+          @if (title.errors?.['required']) {
+            <small>El título es obligatorio</small>
+          }
+          @if (title.errors?.['minlength']) {
+            <small>Mínimo 3 caracteres</small>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="channel">Canal:</label>
+      <input 
+        type="text" 
+        id="channel" 
+        formControlName="channel"
+        [class.invalid]="channel.invalid && channel.touched">
+      
+      @if (channel.invalid && channel.touched) {
+        <div class="error-messages">
+          @if (channel.errors?.['required']) {
+            <small>El canal es obligatorio</small>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="rating">Rating (0-10):</label>
+      <input 
+        type="number" 
+        id="rating" 
+        formControlName="rating"
+        step="0.1"
+        [class.invalid]="rating.invalid && rating.touched">
+      
+      @if (rating.invalid && rating.touched) {
+        <div class="error-messages">
+          @if (rating.errors?.['required']) {
+            <small>El rating es obligatorio</small>
+          }
+          @if (rating.errors?.['min'] || rating.errors?.['max']) {
+            <small>Debe estar entre 0 y 10</small>
+          }
+        </div>
+      }
+    </div>
+
+    <button 
+      type="submit" 
+      [disabled]="form.invalid"
+      class="submit-btn">
+      Crear Serie
+    </button>
+
+    @if (error) {
+      <div class="error-message">
+        {{ error }}
+      </div>
+    }
+  </form>
+</div>
